@@ -1,0 +1,22 @@
+{
+  "id": "curvez",
+  "name": "Curvez",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Curvez",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Eight effects in a row, each moved by a curve: time (stutter, half speed, tape stop, reverse), drive, noise, filter, crush, volume, pan and width. Pick a curve or draw one with a finger, lock it to the MPC tempo or start it from hits in the sound, aim it at lows, mids or highs, and swap the order with a tap.",
+  "style": "multi-fx",
+  "tags": [
+    "stutter",
+    "filter",
+    "distortion",
+    "bitcrusher",
+    "pumping",
+    "panner",
+    "lfo",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Curvez/v0.1.0/docs/screenshots/curvez.png"
+}

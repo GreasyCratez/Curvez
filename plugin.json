@@ -1,0 +1,46 @@
+{
+  "name": "Curvez",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "Crvz",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "CURVEZ",
+  "knobs": [
+    {
+      "parameter": 94,
+      "label": "Pump"
+    },
+    {
+      "parameter": 9,
+      "label": "Time"
+    },
+    {
+      "parameter": 3,
+      "label": "Mix"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 60,
+      "label": "Filter"
+    },
+    {
+      "parameter": 26,
+      "label": "Drive"
+    },
+    {
+      "parameter": 1,
+      "label": "Speed"
+    }
+  ],
+  "file32": "VST/curvez-arm32.so",
+  "file64": "VST/curvez-arm64.so",
+  "description": "Eight effects in a row, each one moved by a curve: time (stutter, half speed, tape stop, reverse, scratch), drive, noise, filter, crush, volume, pan and width. Pick a curve or draw it with a finger, lock it to the MPC's tempo or start it from the hits in the sound, aim it at the lows, mids or highs, and swap the order with a tap.",
+  "author": "GreasyCratez",
+  "url": "",
+  "license": "MIT"
+}

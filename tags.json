@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "curvez",
+  "kind": "effect",
+  "style": "multi-fx",
+  "family": "Multi",
+  "tags": [
+    "stutter",
+    "filter",
+    "distortion",
+    "bitcrusher",
+    "pumping",
+    "panner",
+    "lfo",
+    "circuit-bent"
+  ],
+  "clap": [
+    "audio-effect",
+    "multi-effects",
+    "glitch",
+    "filter",
+    "distortion",
+    "stereo"
+  ],
+  "vst3": "Fx|Modulation|Filter|Distortion"
+}
