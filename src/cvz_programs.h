@@ -9,7 +9,7 @@
 
 namespace cvz {
 
-constexpr int kBarFrames = 48;                          // frames of one curve column on the screen
+constexpr int kBarFrames = 45;                          // frames of one curve column on the screen: BAR_F in tools/make_skin.py
 // A value that lands on frame k of n whether the host rounds v * (n - 1) or takes the floor of v * n.
 inline float frameValue(float y, int n) { const int k = std::clamp((int)(y * (float)(n - 1) + 0.5f), 0, n - 1); return ((float)k + 0.5f) / (float)n; }
 

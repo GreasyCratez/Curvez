@@ -93,7 +93,7 @@ COL_X, COL_W = [48, 856, 986, 1116], 108
 CELL_Y, CELL_H, PITCH = 22, 138, 148
 KNOB, KNOB_Y, VAL_Y = 70, 31, 104
 WX, WW, WY, WH = 188, 640, 100, 360       # the curve window's plot: 64 columns of 10
-BARS, BAR_F = 64, 48
+BARS, BAR_F = 64, 45                      # 45 x 360 = 16200 px: the MPC loads images up to 16384 px. Same as kBarFrames in src/cvz_programs.h
 PEN_Y, PEN_H, PEN_W, PEN_P = 488, 108, 100, 108
 TILE_W, TILE_H, SWAP_W, TILE_Y = 124, 186, 48, [92, 344]
 MIXF = 21
@@ -142,6 +142,8 @@ def text(im, xy, s, f, fill, anchor="mm", track=0.0):
 
 def stack(frames):
     w, h = frames[0].size
+    if h * len(frames) > 16384:
+        sys.exit("film strip of %d x %d px is taller than the 16384 px the MPC can load" % (len(frames), h))
     s = Image.new("RGBA", (w, h * len(frames)))
     for i, f in enumerate(frames):
         s.paste(f, (0, i * h))
@@ -436,7 +438,7 @@ def rack_bg():
 
 
 def bar_strip(key):
-    """One column of the curve at 48 heights: a glowing edge on top of a fading body; the grid shows through."""
+    """One column of the curve at BAR_F heights: a glowing edge on top of a fading body; the grid shows through."""
     tint = np.array(TINT[key]) / 255.0
     w = WW // BARS
     out = []

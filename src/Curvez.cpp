@@ -180,7 +180,7 @@ private:
         i.name = "Curvez";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('C', 'r', 'v', 'z');    // == "uid" in plugin.json
-        i.version = 1000;                               // 0.1.0
+        i.version = 1010;                               // 0.1.1 = X*10000 + Y*1000 + Z*10
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;

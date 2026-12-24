@@ -80,7 +80,7 @@ Program 0 on the MPC Sample: engaged, pumping on the beat.
 
 ## Status
 
-- **Tested on an MPC Key 61** (MPC OS 3.11.0.12), 2026-12-20. Not tried on a 64-bit MPC or on an MPC Sample.
+- **0.1.0 was tested on an MPC Key 61** (MPC OS 3.11.0.12), 2026-12-20; 0.1.1 (smaller curve pictures) is checked on the PC only. Not tried on a 64-bit MPC or on an MPC Sample.
 - The DSP, stress and screen tests, host_sim, the validator, and the level, preset, logo and Knob FX checks pass on the PC.
   Programs sit within -4.7 .. +0.9 dB of the input; the wet check has 0 FAIL and 2 WARN.
 - **CPU:** host_sim measures about 0.4 % of one PC core. With all eight effects on and every setting changing at once, the
@@ -89,6 +89,8 @@ Program 0 on the MPC Sample: engaged, pumping on the beat.
 
 ## Changes
 
+- **0.1.1** (2026-12-24): the eight curve pictures are 16,200 px tall instead of 17,280, under the 16,384 px the MPC can load. Same sound,
+  parameters and saved projects.
 - **0.1.0** (2026-12-20): first release.
 
 ## Build
