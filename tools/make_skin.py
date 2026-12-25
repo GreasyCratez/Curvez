@@ -16,8 +16,8 @@ whose puck is the playhead, and a clear XYPad on top that takes the finger (two 
 The tiles: each place shows one of eight buttons, chosen by the place's parameter (IndexedEnabling), and each button is the
 On switch of its shaper.
 
-Art: everything is drawn here, except the gold knob (deck_128.png, GreasyCratez' own from Swellz, owner's rating A) and the
-butcher-block wood (tools/desk_wood.py, the family's texture).
+Art: everything is drawn here. The knobs are plain black ones with a white line and the background is one calm slate (owner,
+2026-12-24: no gold knobs, simple, not much colour; the rest of the colours stay as in 0.1.1).
 
 Usage:  make_skin.py <build/params.json> <out skins dir> [--preview <dir>]
 """
@@ -88,7 +88,6 @@ def columns(key):
 
 
 # ------------------------------------------------------------------------------------------------------ geometry
-CHEEK = 26
 COL_X, COL_W = [48, 856, 986, 1116], 108
 CELL_Y, CELL_H, PITCH = 22, 138, 148
 KNOB, KNOB_Y, VAL_Y = 70, 31, 104
@@ -98,8 +97,8 @@ PEN_Y, PEN_H, PEN_W, PEN_P = 488, 108, 100, 108
 TILE_W, TILE_H, SWAP_W, TILE_Y = 124, 186, 48, [92, 344]
 MIXF = 21
 
-PANEL = (41, 41, 45)
-PLATE = (33, 33, 37)
+PANEL = (62, 67, 75)
+PLATE = (37, 39, 44)
 INK = (232, 226, 212)
 DIM = (172, 167, 156)
 GOLD = (214, 180, 108)
@@ -213,46 +212,67 @@ def led(im, x, y, col, on):
 _bg = {}
 
 
-def wood_cheek():
-    """A slim cheek from the family's butcher block, turned on its side and rounded over."""
-    if "w" in _bg:
-        return _bg["w"]
-    import desk_wood
-    a = desk_wood.build()
-    a = a[0] if isinstance(a, tuple) else a
-    if not isinstance(a, Image.Image):
-        a = np.asarray(a)
-        a = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8) if a.dtype.kind == "f" and a.max() <= 1.5 else a.astype(np.uint8))
-    a = a.convert("RGB")
-    stave = int(desk_wood.STAVE * desk_wood.PPI)
-    piece = a.crop((300, stave * 4 + 8, 300 + H_ * 2, stave * 5 - 8)).rotate(90, expand=True).resize((CHEEK, H_), Image.LANCZOS)
-    x = np.linspace(-1, 1, CHEEK)
-    lum = (1.04 - 0.62 * np.abs(x) ** 3 - 0.10 * x)[None, :, None]
-    arr = np.clip(np.asarray(piece, float) * lum * np.array([1.02, 0.94, 0.86]), 0, 255).astype(np.uint8)
-    _bg["w"] = Image.fromarray(arr).convert("RGBA")
-    return _bg["w"]
-
-
 def base_panel():
+    """The background: satin slate, one colour, a soft fall of light and a very fine grain."""
     if "p" in _bg:
         return _bg["p"].copy()
     rng = np.random.default_rng(96)
     ys, xs = np.mgrid[0:H_, 0:W].astype(float)
-    n = gaussian_filter(rng.normal(size=(H_, W)), 0.7) * 2.2 + gaussian_filter(rng.normal(size=(H_, W)), (0.5, 14)) * 5.0
-    lum = 1.10 - 0.16 * ys / H_ - 0.05 * np.abs(xs - W * 0.4) / W
+    n = gaussian_filter(rng.normal(size=(H_, W)), 0.7) * 1.6
+    lum = 1.10 - 0.20 * ys / H_ - 0.10 * (np.abs(xs - W / 2) / (W / 2)) ** 2.5
     rgb = np.clip(np.array(PANEL)[None, None] * lum[..., None] + n[..., None], 0, 255)
     im = Image.fromarray(np.concatenate([rgb, np.full((H_, W, 1), 255.0)], -1).astype(np.uint8), "RGBA")
-    ch = wood_cheek()
-    im.paste(ch, (0, 0))
-    im.paste(ch.transpose(Image.FLIP_LEFT_RIGHT).transpose(Image.FLIP_TOP_BOTTOM), (W - CHEEK, 0))
     d = ImageDraw.Draw(im, "RGBA")
-    for x, s in ((CHEEK, 1), (W - CHEEK - 1, -1)):             # the panel's edge and the wood's shadow on it
-        d.line([x, 0, x, H_], fill=(8, 8, 9, 255))
-        d.line([x + s, 0, x + s, H_], fill=(92, 90, 88, 130))
-        for k in range(1, 8):
-            d.line([x + s * (k + 1), 0, x + s * (k + 1), H_], fill=(0, 0, 0, 70 - 9 * k))
+    d.line([0, 0, W, 0], fill=mix(PANEL, (255, 255, 255), 0.16) + (255,))
+    d.line([0, H_ - 1, W, H_ - 1], fill=mix(PANEL, (0, 0, 0), 0.5) + (255,))
     _bg["p"] = im
     return im.copy()
+
+
+def knob_strip(frames=128, sweep=300.0):
+    """A plain black knob: fluted skirt, smooth satin cap, white line, eleven printed ticks."""
+    n, ss = KNOB, 4
+    c = n / 2
+    ys, xs = (np.mgrid[0:n * ss, 0:n * ss] + 0.5) / ss - c
+    r, th = np.hypot(xs, ys), np.arctan2(xs, -ys)
+    R, RC = 27.0, 20.4                                         # the skirt's and the cap's radius
+
+    def disc(rad, x=0.0, y=0.0):
+        return np.clip((rad - np.hypot(xs - x, ys - y)) * ss + 0.5, 0, 1)
+
+    def over(dst, rgb, a):
+        a = a[..., None]
+        dst[..., :3] = dst[..., :3] * (1 - a) + np.asarray(rgb, float) * a
+        dst[..., 3:] = dst[..., 3:] * (1 - a) + a
+    under = np.zeros((n * ss, n * ss, 4))
+    for k in range(11):                                        # ticks, the ends and the middle a little stronger
+        t = math.radians(-sweep / 2 + sweep * k / 10)
+        u, v = xs * math.sin(t) - ys * math.cos(t), xs * math.cos(t) + ys * math.sin(t)
+        m = np.clip((0.7 - np.abs(v)) * ss + 0.5, 0, 1) * np.clip((u - 30.6) * ss + 0.5, 0, 1) * np.clip((34.4 - u) * ss + 0.5, 0, 1)
+        over(under, np.array(INK) / 255, m * (0.85 if k in (0, 5, 10) else 0.45))
+    sh = gaussian_filter(disc(R, 1.2, 3.2), 2.2 * ss)
+    over(under, (0, 0, 0), sh * 0.6)
+    lx, ly = -0.42, -0.72                                      # light from the upper left, as on the keys
+    side = (xs * lx + ys * ly) / np.maximum(r, 1e-3)           # -1 .. 1: how much an outward edge faces the light
+    out = []
+    for f in range(frames):
+        ang = math.radians(-sweep / 2 + sweep * f / (frames - 1))
+        im = under.copy()
+        flute = 0.5 + 0.5 * np.cos((th - ang) * 30)
+        lum = 0.21 + 0.15 * side + 0.09 * flute * (0.7 + side)
+        lum = lum + 0.26 * np.exp(-((r - R + 0.9) / 0.6) ** 2) * np.clip(0.35 + side, 0, 1)      # the lit rim keeps it off the plate
+        over(im, np.clip(lum, 0.03, 1)[..., None] * np.array([1.0, 1.01, 1.05]), disc(R))
+        over(im, (0.03, 0.03, 0.035), disc(RC + 1.0))
+        cap = 0.275 - 0.0050 * (ys + 0.55 * xs) + 0.30 * np.exp(-((r - RC + 0.8) / 0.7) ** 2) * np.clip(0.15 + side, 0, 1)
+        over(im, np.clip(cap, 0, 1)[..., None] * np.array([1.0, 1.01, 1.05]), disc(RC))
+        u, v = xs * math.sin(ang) - ys * math.cos(ang), xs * math.cos(ang) + ys * math.sin(ang)
+        q = np.hypot(np.maximum(np.maximum(8.0 - u, u - (R - 3.0)), 0), v)       # the line: a round-ended bar
+        over(im, (0.02, 0.02, 0.02), np.clip((2.5 - q) * ss + 0.5, 0, 1) * 0.6)
+        over(im, (0.97, 0.96, 0.93), np.clip((1.75 - q) * ss + 0.5, 0, 1))
+        p = np.concatenate([im[..., :3] * im[..., 3:], im[..., 3:]], -1).reshape(n, ss, n, ss, 4).mean(axis=(1, 3))
+        p[..., :3] /= np.maximum(p[..., 3:], 1e-4)
+        out.append(Image.fromarray((np.clip(p, 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA"))
+    return stack(out)
 
 
 def plate(im, box, r, col=PLATE):
@@ -432,8 +452,8 @@ def rack_bg():
             dd.ellipse([x * 2 - wid, y * 2 - wid, x * 2 + wid, y * 2 + wid], fill=col)
     im.alpha_composite(lay.resize((W, H_), Image.LANCZOS))
     f = font(F_SEMI, 24)
-    text(im, (WX + WW / 2, 566), "Tap a box to switch it, tap the arrows to swap two.", f, DIM, track=0.2)
-    text(im, (WX + WW / 2, 594), "The knobs on the right bring each effect in.", f, DIM, track=0.2)
+    text(im, (WX + WW / 2, 566), "Tap a box to switch it, tap the arrows to swap two.", f, mix(DIM, INK, 0.45), track=0.2)
+    text(im, (WX + WW / 2, 594), "The knobs on the right bring each effect in.", f, mix(DIM, INK, 0.45), track=0.2)
     return im
 
 
@@ -728,7 +748,7 @@ def main():
         check_touch(pg[3])
     shutil.rmtree(a.out, ignore_errors=True)
     os.makedirs(a.out)
-    A = {"knob.png": Image.open(os.path.join(HERE, "art", "deck_128.png")).convert("RGBA"), "clear.png": Image.new("RGBA", (8, 8), (0, 0, 0, 0)),
+    A = {"knob.png": knob_strip(), "clear.png": Image.new("RGBA", (8, 8), (0, 0, 0, 0)),
          "hit_area.png": Image.new("RGBA", (8, 8), (0, 0, 0, 0)),
          "switch_on.png": switch_cell(True), "switch_off.png": switch_cell(False), "swap.png": swap_key(False), "swap_wide.png": swap_key(True),
          "bg_rack.png": rack_bg()}

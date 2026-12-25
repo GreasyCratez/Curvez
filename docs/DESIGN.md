@@ -28,6 +28,13 @@ A place: split into lows / mids / highs if Band asks for it → the effect, move
 - **Changing order, band or type** closes the effect for a few milliseconds, changes it and opens it again.
 - **Audio-rate speeds up to 5.24 kHz (and Speed up to 32x)**: effective shaper rate is clamped at min(5.24 kHz, fs/4). Above 250 Hz, DRIVE, FILTER and CRUSH switch from 8-sample sub-blocks to per-sample modulation so high rates do not alias; above 500 Hz the two-pole `ease()` de-clicker is bypassed so modulation depth stays flat; TIME scales its crossfade window and jump threshold at high speeds to avoid head thrashing.
 
+## The look (0.2.0)
+
+- Simple and calm: one satin slate background, dark columns, cream names, gold values. No wood, no gradient of colours.
+- The knobs are plain black ones: a fluted skirt, a smooth cap, one white line, eleven printed ticks. Drawn in
+  `knob_strip()` in `tools/make_skin.py`.
+- Everything else is as in 0.1.1: the colours, the layout, the keys and the pages. Each effect keeps its own colour.
+
 ## The screen
 
 - The window: 64 film-strip pictures bound to display parameters, an XYPad with the playhead as its puck and a clear XYPad
