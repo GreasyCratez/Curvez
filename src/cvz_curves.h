@@ -124,9 +124,11 @@ inline void buildShape(Curve& c, int shape)
         case sZigzag: for (int i = 0; i < 4; ++i) { const double h = 1 - i * 0.22; c.add(i / 4.0, (i + 0.5) / 4, h, 0); c.add((i + 0.5) / 4, (i + 1) / 4.0, 0, 1 - ((i + 1) % 4) * 0.22); } break;
         case sRand8: { const double v[8] = { 1, 0.35, 0.7, 0.1, 0.85, 0.5, 0, 0.6 }; for (int i = 0; i < 8; ++i) c.add(i / 8.0, (i + 1) / 8.0, v[i], v[i]); break; }
         case sRand16: { const double v[16] = { 1, 0.2, 0.55, 0.8, 0.1, 0.65, 0.35, 0.95, 0.45, 0, 0.75, 0.3, 0.9, 0.15, 0.6, 0.4 };
-                        for (int i = 0; i < 16; ++i) c.add(i / 16.0, (i + 1) / 16.0, v[i], v[i]); break; }
+                        for (int i = 0; i < 16; ++i) c.add(i / 16.0, (i + 1) / 16.0, v[i], v[i]);
+                        break; }
         case sBounce: { const double e[6] = { 0, 0.40, 0.66, 0.83, 0.94, 1 }; const double h[5] = { 1, 0.72, 0.5, 0.32, 0.18 };
-                        for (int i = 0; i < 5; ++i) c.add(e[i], e[i + 1], h[i], 0, 0, 0.9f); break; }
+                        for (int i = 0; i < 5; ++i) c.add(e[i], e[i + 1], h[i], 0, 0, 0.9f);
+                        break; }
         case sHeart: c.add(0, 0.16, 1, 0, 2, 3); c.add(0.16, 0.25, 0, 0); c.add(0.25, 0.50, 0.75, 0, 2, 3); c.add(0.50, 1, 0, 0); break;
         case sWobShift: sines(c, 0, 0.25, 1); sines(c, 0.25, 0.5, 2); sines(c, 0.5, 0.75, 3); sines(c, 0.75, 1, 4); break;
         case sWobTrip: sines(c, 0, 0.5, 3); sines(c, 0.5, 1, 2); break;
@@ -161,7 +163,8 @@ inline void buildTime(Curve& c, int t)
         case tRep16: repeats(16); break;
         case tRollUp: c.add(0, 0.5, 1, 1);
             for (int i = 0; i < 2; ++i) c.add(0.5 + i / 8.0, 0.5 + (i + 1) / 8.0, 1 - i / 8.0, 1 - i / 8.0);
-            for (int i = 0; i < 4; ++i) c.add(0.75 + i / 16.0, 0.75 + (i + 1) / 16.0, 0.75 - i / 16.0, 0.75 - i / 16.0); break;
+            for (int i = 0; i < 4; ++i) c.add(0.75 + i / 16.0, 0.75 + (i + 1) / 16.0, 0.75 - i / 16.0, 0.75 - i / 16.0);
+            break;
         case tEndRoll: c.add(0, 0.75, 1, 1); for (int i = 0; i < 4; ++i) c.add(0.75 + i / 16.0, 0.75 + (i + 1) / 16.0, 1 - i / 16.0, 1 - i / 16.0); break;
         case tTurn: c.add(0, 0.5, 1, 1); back(c, 0.5, 1, 0, 2); break;
         case tBackBeat: for (int i = 0; i < 2; ++i) { c.add(i / 2.0, i / 2.0 + 0.25, 1, 1); back(c, i / 2.0 + 0.25, i / 2.0 + 0.5, 0, 2); } break;

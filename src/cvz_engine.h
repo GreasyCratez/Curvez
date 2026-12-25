@@ -283,7 +283,7 @@ private:
             raw[0][i] = std::isfinite(inL[i]) ? clampf(inL[i], -8.0f, 8.0f) : 0.0f;
             raw[1][i] = std::isfinite(inR[i]) ? clampf(inR[i], -8.0f, 8.0f) : 0.0f;
         }
-        std::memcpy(x, raw, sizeof x); std::memcpy(dry, raw, sizeof dry);
+        for (int c = 0; c < 2; ++c) { std::copy(raw[c], raw[c] + n, x[c]); std::copy(raw[c], raw[c] + n, dry[c]); }   // n, not kChunk: the rest was never filled
 
         // hits in the sound
         int hit = -1;
