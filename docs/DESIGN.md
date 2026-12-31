@@ -30,9 +30,11 @@ A place: split into lows / mids / highs if Band asks for it → the effect, move
 
 ## The look (0.2.0)
 
-- Simple and calm: one satin slate background, dark columns, cream names, gold values. No wood, no gradient of colours.
-- The knobs are plain black ones: a fluted skirt, a smooth cap, one white line, eleven printed ticks. Drawn in
-  `knob_strip()` in `tools/make_skin.py`.
+- A rendered slate panel (0.3.0): walnut sides, one titled frame per Q-Link column, a dark window under every knob, raised
+  keys and effect boxes. Same colours as before; still no gold knobs.
+- `tools/panel_paint.py` draws the print, `tools/render_plates.py` bakes it in Blender into `tools/plates/` (kept in the
+  project, so a build needs no Blender; add `--cpu` if the graphics card runs out of memory), and `tools/make_skin.py` cuts
+  the skin from the plates. After changing print or geometry, run all three. BENT is drawn by `tools/bent_board.py`.
 - Everything else is as in 0.1.1: the colours, the layout, the keys and the pages. Each effect keeps its own colour.
 
 ## The screen
