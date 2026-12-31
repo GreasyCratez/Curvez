@@ -110,7 +110,8 @@ Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and
 [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·
 [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),
 or post it in #show-and-tell on [Discord](https://greasy.wtf/discord).
-All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).
+All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).
+The plugins are free. [Leave a tip](https://ko-fi.com/greazy).
 
 ## Licence
 
